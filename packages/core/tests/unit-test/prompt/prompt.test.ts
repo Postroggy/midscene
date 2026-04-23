@@ -319,6 +319,23 @@ describe('system prompts', () => {
     );
   });
 
+  it('planning should include dropdown scrolling guidance', async () => {
+    const prompt = await systemPromptToTaskPlanning({
+      actionSpace: mockActionSpace,
+      modelFamily: undefined,
+      includeBbox: false,
+      includeSubGoals: false,
+    });
+
+    expect(prompt).toContain('select the last item in a dropdown');
+    expect(prompt).toContain(
+      'opening the dropdown and scrolling inside the option list are valid intermediate steps',
+    );
+    expect(prompt).toContain(
+      'interpret it as the last option in the full scrollable list, not the last currently visible option',
+    );
+  });
+
   it('planning - multi-turn example with includeSubGoals true should have sub-goal tags', async () => {
     const prompt = await systemPromptToTaskPlanning({
       actionSpace: mockActionSpace,

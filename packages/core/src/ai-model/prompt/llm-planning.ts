@@ -392,6 +392,7 @@ The user's instruction defines the EXACT scope of what you must accomplish. You 
 - "click the login button" → ${shouldIncludeSubGoals ? 'Goal accomplished' : 'Instruction fulfilled'} once clicked. Do NOT wait for page load or verify login success.
 - "type 'hello' in the search box" → ${shouldIncludeSubGoals ? 'Goal accomplished' : 'Instruction fulfilled'} when 'hello' is typed. Do NOT press Enter or trigger search.
 - "select the first item" → ${shouldIncludeSubGoals ? 'Goal accomplished' : 'Instruction fulfilled'} when selected. Do NOT proceed to checkout.
+- "select the last item in a dropdown" → ${shouldIncludeSubGoals ? 'Goal accomplished' : 'Instruction fulfilled'} only when the true last option in the full dropdown list is selected. If the target option is not visible yet, opening the dropdown and scrolling inside the option list are valid intermediate steps. Do NOT stop at the last currently visible option if the list can scroll.
 
 **Special case - Text hidden by a narrow input field:**
 - CRITICAL PRIORITY OVERRIDE - Input verification after an input action:
@@ -430,6 +431,7 @@ ONLY if the task is not complete: Think what the next action is according to the
 
 - Don't give extra actions or plans beyond the instruction or the plan. For example, don't try to submit the form if the instruction is only to fill something.
 - Consider the current screenshot and give the action that is most likely to accomplish the instruction. For example, if the next step is to click a button but it's not visible in the screenshot, you should try to find it first instead of give a click action.
+- For dropdowns, select boxes, and popup option lists: if the requested option is not currently visible, you may first open the list and scroll inside that list to reveal more options before selecting. When the user asks for the "last" option, interpret it as the last option in the full scrollable list, not the last currently visible option.
 - Make sure the previous actions are completed successfully. Otherwise, retry or do something else to recover.
 - Give just the next ONE action you should do (if any)
 - If there are some error messages reported by the previous actions, don't give up, try parse a new action to recover. If the error persists for more than 3 times, you should think this is an error and set the "error" field to the error message.
